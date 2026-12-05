@@ -1,0 +1,6 @@
+{
+  "name": "遺棄之地 TD：還魂之地",
+  "description": "中式民俗幽冥 3D 塔防遊戲：紙紮傀儡陣法、兩兩融合升星進化、百鬼夜行與純代碼民俗音效引擎。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
