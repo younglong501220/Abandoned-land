@@ -1,3 +1,4 @@
+import { gamePause } from '../pauseControl';
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -1266,18 +1267,26 @@ export class AbandonedLandEngine {
     this.frameId = window.setTimeout(poll, 5);
   }
 
+  /** 給暫停功能判斷：遊戲結束或勝利後不能暫停 */
+  public isFinished(): boolean {
+    return this.gameOver || this.victory;
+  }
+
   private tick = (): void => {
     if (this.disposed) return;
 
     const rawDt = Math.min(this.clock.getDelta(), 0.05);
     const dt = rawDt * this.speedMult;
-    this.elapsedTotal += rawDt;
-
-    this.stepSimulation(rawDt, dt);
+    // 暫停中只畫面（鏡頭仍可轉動），不推進戰局
+    const paused = gamePause.isPaused();
+    if (!paused) {
+      this.elapsedTotal += rawDt;
+      this.stepSimulation(rawDt, dt);
+    }
     this.controls.update();
 
     let appliedShake = false;
-    if (this.shakeTime > 0) {
+    if (this.shakeTime > 0 && !paused) {
       this.shakeTime -= rawDt;
       const mag = this.shakeTime > 0 ? this.shakeIntensity : 0;
       _shakeVec.set(

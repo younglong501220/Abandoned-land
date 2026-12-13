@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { gamePause } from './pauseControl';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FolkSoundManager } from "./audio/folkSoundManager";
 import { GameHud } from "./components/GameHud";
@@ -90,7 +91,14 @@ export default function App() {
 
     window.addEventListener("keydown", onKeyDown);
 
+    // 暫停鈕、P 鍵、切換分頁自動暫停（Esc 已用來取消選取，所以只用 P）
+    const unmountPause = gamePause.mount({
+      keys: ["p", "P"],
+      canPause: () => !!engineRef.current && !engineRef.current.isFinished(),
+    });
+
     return () => {
+      unmountPause();
       window.removeEventListener("keydown", onKeyDown);
       engineRef.current?.dispose();
       engineRef.current = null;
