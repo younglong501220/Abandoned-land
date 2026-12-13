@@ -6,7 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    // 相對路徑：不論部署在哪個網址或倉庫改名，圖片與程式都能正確載入
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
